@@ -1,0 +1,12 @@
+# Dark SOC theme for the Streamlit dashboard (read when you run `streamlit run app.py`
+# from this folder).
+[theme]
+base = "dark"
+primaryColor = "#22d3ee"
+backgroundColor = "#0b1120"
+secondaryBackgroundColor = "#111827"
+textColor = "#e5e7eb"
+
+[browser]
+# Don't send anonymous usage statistics to Streamlit.
+gatherUsageStats = false

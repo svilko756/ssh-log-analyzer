@@ -1,0 +1,25 @@
+# Secrets - never commit real API keys
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# Python bytecode cache
+__pycache__/
+*.py[cod]
+
+# Generated reports (contain real IPs from your logs)
+*.csv
+
+# Personal / lab logs (real IPs) - never committed
+kali_auth.log
+my_test.log
+
+# Editor / OS clutter
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
