@@ -74,7 +74,7 @@ class LogServerTests(unittest.TestCase):
         self.assertIn(kls.UFW_ROUTE, data["endpoints"])
 
     def test_unknown_paths_404(self):
-        for path in ("/", "/etc/passwd", "/../auth.log", "/dns.log", "/proxy.log", "/kali_auth.log/x"):
+        for path in ("/", "/etc/passwd", "/../auth.log", "/syslog", "/secrets.txt", "/kali_auth.log/x"):
             with self.subTest(path=path):
                 self.assertEqual(self.get(path)[0], 404)
 

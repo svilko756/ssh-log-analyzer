@@ -12,6 +12,16 @@ This tool reads that log for you. It:
 
 Security teams (called a **SOC**, Security Operations Center) do this job by hand every day. This tool does it in seconds.
 
+## Screenshots
+
+The desktop app, showing demo data. The red banner warns that an IP guessed a password and then logged in.
+
+![Desktop app: Threat Table with breach banner](docs/desktop-threat-table.png)
+
+The Firewall & Port Scans tab, showing a port scan picked up from the firewall log:
+
+![Desktop app: Firewall and Port Scans tab](docs/desktop-firewall.png)
+
 ## What It Can Do
 
 - **Find password-guessing attacks.** It counts "Failed password" lines for each IP. If an IP fails more times than your limit (the **threshold**, 5 by default), it is flagged.
@@ -33,7 +43,7 @@ Security teams (called a **SOC**, Security Operations Center) do this job by han
 ## The Files
 
 ```
-log-threat-analyzer/
+ssh-log-analyzer/
 ├── main.py              # Command-line tool: runs everything
 ├── app.py               # Web dashboard (opens in your browser)
 ├── desktop_app.py       # Desktop app (a normal Windows window)
@@ -48,6 +58,8 @@ log-threat-analyzer/
 ├── .streamlit/config.toml  # Dark colours for the web dashboard
 ├── requirements.txt     # List of Python packages to install
 ├── .env.example         # Example file for your API key
+├── docs/                # Screenshots used in this README
+├── LICENSE              # MIT license: you may reuse this code
 └── .gitignore           # Stops secret and personal files from going on GitHub
 ```
 
@@ -75,6 +87,8 @@ source venv/bin/activate       # Linux / macOS
 
 # 3. Install the packages it needs
 pip install -r requirements.txt
+#    Linux only: the desktop app also needs Tk
+#    sudo apt install python3-tk
 
 # 4. Make your own settings file
 copy .env.example .env         # Windows
@@ -224,7 +238,7 @@ python desktop_app.py
 - **No button needed to start.** The app connects to the Kali VM by itself. If you pick a log file instead, it is read right away.
 - **Updates by itself** every 5, 10 or 30 seconds (5 by default) for both the SSH log and the firewall log. If nothing changed, it skips the work, so the screen doesn't flicker. Your search, filters, sorting and selected row stay the same after each update. The window never freezes, because the downloading happens in the background.
 - **Real Public IPs Only** (on by default) shows only real internet IPs. Turn it off to see your lab traffic, like `172.26.x.x`. If something is hidden, the status bar tells you how many.
-- **Include Non-Password Probes** (on by default) also counts fake-username tries, quick hang-ups and "too many tries". Turn it off to count only failed passwords. The **Activity** column shows the mix for each IP.
+- **Include Non-Password Probes** (on by default) also counts fake-username tries, quick hang-ups and "too many tries". Turn it off to count only failed passwords. When you click an IP, its **Activity** field shows the mix (for example `Failed Password: 3 | Invalid User: 4`).
 - **Changing a switch or the threshold is instant.** The app reuses the log it already has and makes no new AbuseIPDB checks.
 - **Single IP Check refuses bad input.** Typos, example ranges, and private or special addresses are explained instead of being sent to AbuseIPDB.
 - **Saves your AbuseIPDB checks.** Each IP is checked only once while the app is open.
@@ -292,10 +306,6 @@ They check:
 
 The window tests are skipped on computers with no screen.
 
-## Example Output
-
-![Terminal Output](screenshot.png)
-
 ## Security
 
 - **No passwords or keys in the code.** The API key is read from `.env` when the program runs. Only `.env.example` (with a fake placeholder) is shared.
@@ -306,3 +316,7 @@ The window tests are skipped on computers with no screen.
   - The IP is read from the end of each line, so a fake IP hidden in a username can't trick it.
   - Spreadsheet cells that start with `=`, `+`, `-` or `@` are made safe, so a CSV can't run formulas when opened in Excel.
 - **Saves your daily checks.** Invalid IPs are rejected before contacting AbuseIPDB, and every request gives up after 10 seconds.
+
+## License
+
+This project uses the [MIT License](LICENSE). You may use, change and share the code, as long as you keep the license notice.
