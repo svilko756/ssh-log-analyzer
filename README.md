@@ -65,8 +65,8 @@ You need **Python 3.10 or newer** and a free [AbuseIPDB account](https://www.abu
 
 ```bash
 # 1. Download the project
-git clone https://github.com/<your-username>/log-threat-analyzer.git
-cd log-threat-analyzer
+git clone https://github.com/svilko756/ssh-log-analyzer.git
+cd ssh-log-analyzer
 
 # 2. Make a private Python space for this project (a "virtual environment")
 python -m venv venv
